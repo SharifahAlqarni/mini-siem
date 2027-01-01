@@ -17,6 +17,16 @@ def parse_log(path):
                 events.append(match.groupdict())
     return events
 
+SUCCESS_PATTERN = re.compile(
+    r"^(?P<time>\w{3}\s+\d+\s[\d:]+).*Accepted \S+ for "
+    r"(?P<user>\S+) from (?P<ip>\S+)"
+)
+
+
+def parse_success(path):
+    with open(path, encoding="utf-8") as file:
+        matches = [SUCCESS_PATTERN.search(line) for line in file]
+    return [m.groupdict() for m in matches if m]
 
 if __name__ == "__main__":
     log_file = Path(__file__).parent.parent / "sample_logs" / "auth.log"
