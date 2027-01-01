@@ -39,6 +39,6 @@ class TestDetector(unittest.TestCase):
         failures = make_events("10:00:01")
         success = make_events("10:00:30")
         self.assertEqual(detect_compromise(failures, success), [])
-        
-if __name__ == "__main__":
+
+if __name__ == "__main__":~
     unittest.main()
